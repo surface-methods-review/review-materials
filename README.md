@@ -1,0 +1,14 @@
+# Materials for double-anonymized review
+
+This repository provides the code, data and model used for the submitted rock-fragment measurements. Start with the code archive to inspect the reported results. Download the additional files for the part of the workflow you want to rerun.
+
+| Material | Download | How to use it |
+| --- | --- | --- |
+| Code, derived records and evaluation annotations | [Review_Code_and_Results.zip](https://github.com/surface-methods-review/review-materials/releases/download/review-materials/Review_Code_and_Results.zip) | Extract the `code/` directory. Start with its `README.md` and `REPRODUCE.md`. Run `python scripts/check_results.py` from `code/` to verify the archived results. |
+| UAV photographs, training and validation tiles, and labels | [UAV_Training_Dataset.zip](https://github.com/surface-methods-review/review-materials/releases/download/review-materials/UAV_Training_Dataset.zip) | Use the mapping table to trace the 46 tiles to the 10 de-identified source photographs. Use the supplied `train.py`, YAML files, and labelled splits for training. The seven validation tiles are used during training. The three separately annotated field-evaluation windows are in the code archive. |
+| Study-area orthophoto | [Study_DOM.zip](https://github.com/surface-methods-review/review-materials/releases/download/review-materials/Study_DOM.zip) | Extract the contents of `study_area/` to `code/data/study_site/`. Keep `DOM.tif` and `DOM.tfw` together. |
+| Validation-area orthophoto | [Validation_DOM.zip](https://github.com/surface-methods-review/review-materials/releases/download/review-materials/Validation_DOM.zip) | Extract separately from the study-area files. The validation DOM contains the field-evaluation windows and uses its own local metric frame. |
+| Registered study-area point clouds | [BlockB.laz](https://github.com/surface-methods-review/review-materials/releases/download/review-materials/BlockB.laz) · [BlockY.laz](https://github.com/surface-methods-review/review-materials/releases/download/review-materials/BlockY.laz) | Place both blocks in `code/data/study_site/point_cloud/`. They share the study DOM's local metric frame. |
+| Trained YOLO11m-seg model | [segmentation_checkpoint.pt](https://github.com/surface-methods-review/review-materials/releases/download/review-materials/segmentation_checkpoint.pt) | Place the review checkpoint in `code/models/segmentation_checkpoint.pt` for inference or field-window evaluation. Its weights are unchanged. |
+
+Verify download integrity using the checksums on the [release page](https://github.com/surface-methods-review/review-materials/releases/tag/review-materials). The code archive includes the reuse terms and the citation for the external CT data. For the model license, see the checkpoint license on the release page.
