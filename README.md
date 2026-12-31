@@ -1,12 +1,15 @@
 # Materials for double-anonymized review
 
-Code, data, model weights and archived numerical results for a study of surface-based rock-fragment measurement in blast muckpiles. The field observations are provided in local metric coordinates.
+This repository provides review materials for a study that uses UAV orthophotos and registered point clouds to measure exposed rock fragments in blast muckpiles. The analysis compares aggregate volume and volume-weighted size distributions under three weighting schemes applied to the same set of fragments.
+
+All downloads are listed on the [review release page](https://github.com/surface-methods-review/review-materials/releases/tag/review-materials).
 
 ## Start here
 
-1. Download [Review_Code_and_Results.zip](https://github.com/surface-methods-review/review-materials/releases/download/review-materials/Review_Code_and_Results.zip) (approximately 52 MB). Extract it and open `code/README.md`, `code/REPRODUCE.md` and `code/docs/VERIFICATION.md`.
-2. From the extracted `code/` directory, run `python scripts/check_results.py`. This checks the deposited results without network inference or a GPU.
-3. For a visual walkthrough, run `python scripts/visualize_results.py --output outputs/results.html` and open the HTML. For a rerun, choose the appropriate section of `code/REPRODUCE.md` and download the relevant inputs below.
+- **Check the reported results.** Download and extract the [code and results bundle](https://github.com/surface-methods-review/review-materials/releases/download/review-materials/Review_Code_and_Results.zip). From the extracted `code/` directory, run `python scripts/check_results.py`. This checks the supplied results without running network inference or requiring a GPU.
+- **Rerun the segmentation evaluation.** Use the three annotated field windows in the code bundle and download the segmentation checkpoint. The UAV training dataset contains the source photographs, tiles and labels used to train the segmentation model.
+- **Recalculate site measurements.** Use the study-area orthophoto, both registered point-cloud blocks and the masks in the code bundle. The separate validation orthophoto shows where the annotated evaluation windows are located.
+- **Choose a reproduction task.** Open `code/REPRODUCE.md` for dependencies and commands and `code/docs/VERIFICATION.md` for the checks performed. To browse the saved results, run `python scripts/visualize_results.py --output outputs/results.html` and open the resulting HTML file.
 
 ## Downloads
 
@@ -30,8 +33,8 @@ Code, data, model weights and archived numerical results for a study of surface-
 | Site geometry and volume | Study orthophoto, both point clouds and bundled masks/features | Representative geometry checks; raw, baseline and shift-trained totals 1,512.12, 1,035.90 and 1,580.49 m³ |
 | Size-distribution replay | Bundled site features and calibration files | Maximum CDF gap 0.438 percentage points for the three tested schemes on the same fragment set |
 
-The full-site rerun and full network retraining were not repeated as part of the representative verification. Training-time validation tiles are distinct from the three annotated field windows; four source photographs contributed tiles to both training/validation splits. Calibration results on the external closed CT meshes do not establish absolute field-volume accuracy.
+Verification includes checks of the archived outputs and representative reruns. The field segmentation evaluation uses three partially annotated windows from a separate muckpile. The segmentation training and training-time validation sets share four source photographs, with distinct tiles assigned to the two splits. Independent measurements of complete field fragment volumes would be needed to assess the absolute accuracy of the field estimates.
 
 ## Data placement and reuse
 
-Keep `DOM.tif` and `DOM.tfw` together. Extract the contents of `study_area/` into `code/data/study_site/`, put both LAZ files into `code/data/study_site/point_cloud/`, and keep the validation orthophoto in a separate directory. Put the model in `code/models/segmentation_checkpoint.pt`. Verify all assets against the [release checksums](https://github.com/surface-methods-review/review-materials/releases/download/review-materials/SHA256SUMS.txt). The original external CT meshes are available from [Zenodo](https://doi.org/10.5281/zenodo.14850374). Code and checkpoint are AGPL-3.0; field data and UAV training images and annotations are CC BY 4.0; see the bundled license notes and external attribution.
+Keep `DOM.tif` and `DOM.tfw` together. Extract the contents of `study_area/` into `code/data/study_site/`, put both LAZ files into `code/data/study_site/point_cloud/`, and keep the validation orthophoto in a separate directory. The study orthophoto and point clouds share a local metric coordinate system. The validation orthophoto has its own local coordinate system. Put the model in `code/models/segmentation_checkpoint.pt`. Verify all assets against the [release checksums](https://github.com/surface-methods-review/review-materials/releases/download/review-materials/SHA256SUMS.txt). The original external CT meshes are available from [Zenodo](https://doi.org/10.5281/zenodo.14850374). Code and checkpoint are AGPL-3.0; field data and UAV training images and annotations are CC BY 4.0; see the bundled license notes and external attribution.
